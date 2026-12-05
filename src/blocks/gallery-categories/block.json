@@ -1,0 +1,90 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "advercio/gallery-categories",
+	"version": "1.0.0",
+	"title": "Advercio Gallery Categories",
+	"category": "advercio-media",
+	"icon": "category",
+	"description": "Category cards with cover images and item counts.",
+	"keywords": [
+		"categories",
+		"albums",
+		"श्रेणी"
+	],
+	"textdomain": "advercio-media-gallery",
+	"attributes": {
+		"ids": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"hideEmpty": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCount": {
+			"type": "boolean",
+			"default": true
+		},
+		"display": {
+			"type": "string",
+			"enum": [
+				"cards",
+				"list"
+			],
+			"default": "cards"
+		},
+		"linkTo": {
+			"type": "string",
+			"enum": [
+				"archive",
+				"filter"
+			],
+			"default": "archive"
+		},
+		"filterUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"columns": {
+			"type": "number"
+		},
+		"columnsTablet": {
+			"type": "number"
+		},
+		"columnsMobile": {
+			"type": "number"
+		},
+		"aspectRatio": {
+			"type": "string",
+			"default": ""
+		},
+		"gap": {
+			"type": "number"
+		},
+		"lazyLoad": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"style": "advercio-media-gallery-frontend",
+	"viewScript": "advercio-media-gallery-frontend"
+}

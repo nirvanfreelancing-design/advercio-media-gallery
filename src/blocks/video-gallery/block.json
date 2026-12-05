@@ -1,0 +1,104 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "advercio/video-gallery",
+	"version": "1.0.0",
+	"title": "Advercio Video Gallery",
+	"category": "advercio-media",
+	"icon": "video-alt3",
+	"description": "Grid of videos from YouTube, the Media Library or self-hosted files, playing in a fullscreen player.",
+	"keywords": [
+		"video",
+		"youtube",
+		"collection",
+		"वीडियो"
+	],
+	"textdomain": "advercio-media-gallery",
+	"attributes": {
+		"ids": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"categories": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"collections": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"featured": {
+			"type": "boolean",
+			"default": false
+		},
+		"orderby": {
+			"type": "string",
+			"default": ""
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"default": false
+		},
+		"columns": {
+			"type": "number"
+		},
+		"columnsTablet": {
+			"type": "number"
+		},
+		"columnsMobile": {
+			"type": "number"
+		},
+		"aspectRatio": {
+			"type": "string",
+			"default": ""
+		},
+		"gap": {
+			"type": "number"
+		},
+		"lightbox": {
+			"type": "string",
+			"default": ""
+		},
+		"lazyLoad": {
+			"type": "string",
+			"default": ""
+		},
+		"pagination": {
+			"type": "string",
+			"default": ""
+		},
+		"perPage": {
+			"type": "number"
+		},
+		"mobileBehavior": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"style": "advercio-media-gallery-frontend",
+	"viewScript": "advercio-media-gallery-frontend"
+}

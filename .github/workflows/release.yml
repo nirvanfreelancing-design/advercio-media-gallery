@@ -1,0 +1,85 @@
+name: Release
+
+# Runs when a version tag (for example v1.0.1) is pushed.
+# It creates a DRAFT GitHub Release with the production ZIP attached.
+# Nothing is published to WordPress sites until a maintainer reviews and publishes the draft.
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to package, e.g. v1.0.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          composer install --no-interaction --no-progress --prefer-dist
+          npm ci --no-audit --no-fund
+
+      - name: Verify tag matches plugin version
+        run: |
+          VERSION="$(sed -n 's/^ \* Version:[[:space:]]*//p' advercio-media-gallery.php | head -n1 | tr -d '[:space:]')"
+          if [ "v${VERSION}" != "${TAG}" ]; then
+            echo "Tag ${TAG} does not match plugin version ${VERSION}" >&2
+            exit 1
+          fi
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+
+      - name: Quality gate
+        run: |
+          find . -path ./vendor -prune -o -path ./node_modules -prune -o -name '*.php' -print0 | xargs -0 -n1 -P4 php -l
+          vendor/bin/phpcs
+          vendor/bin/phpunit
+          npm run lint:js
+          npm run lint:css
+          npm run test:js
+
+      - name: Build production ZIP
+        run: bash bin/build-zip.sh
+
+      - name: Extract release notes
+        run: |
+          awk -v ver="${VERSION}" '
+            $0 ~ "^## \\[" ver "\\]" { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "Release ${VERSION}" > release-notes.md
+          fi
+
+      - name: Create draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${TAG}" dist/advercio-media-gallery.zip \
+            --draft \
+            --title "Advercio Media Gallery ${VERSION}" \
+            --notes-file release-notes.md \
+            --verify-tag

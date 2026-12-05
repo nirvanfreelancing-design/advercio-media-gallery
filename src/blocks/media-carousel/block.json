@@ -1,0 +1,111 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "advercio/media-carousel",
+	"version": "1.0.0",
+	"title": "Advercio Media Carousel",
+	"category": "advercio-media",
+	"icon": "slides",
+	"description": "Swipeable carousel of album images, album covers or videos.",
+	"keywords": [
+		"carousel",
+		"slider",
+		"images",
+		"albums",
+		"videos"
+	],
+	"textdomain": "advercio-media-gallery",
+	"attributes": {
+		"source": {
+			"type": "string",
+			"enum": [
+				"albums",
+				"images",
+				"videos"
+			],
+			"default": "albums"
+		},
+		"albumId": {
+			"type": "number",
+			"default": 0
+		},
+		"ids": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"categories": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"collections": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"limit": {
+			"type": "number",
+			"default": 12
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"columns": {
+			"type": "number"
+		},
+		"columnsTablet": {
+			"type": "number"
+		},
+		"columnsMobile": {
+			"type": "number"
+		},
+		"aspectRatio": {
+			"type": "string",
+			"default": ""
+		},
+		"gap": {
+			"type": "number"
+		},
+		"showCaptions": {
+			"type": "string",
+			"default": ""
+		},
+		"showCredits": {
+			"type": "string",
+			"default": ""
+		},
+		"lightbox": {
+			"type": "string",
+			"default": ""
+		},
+		"lazyLoad": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"style": "advercio-media-gallery-frontend",
+	"viewScript": "advercio-media-gallery-frontend"
+}

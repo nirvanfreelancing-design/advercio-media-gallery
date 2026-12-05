@@ -1,0 +1,62 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "advercio/featured-video",
+	"version": "1.0.0",
+	"title": "Advercio Featured Video",
+	"category": "advercio-media",
+	"icon": "format-video",
+	"description": "One responsive video player with title, duration and description.",
+	"keywords": [
+		"video",
+		"youtube",
+		"player",
+		"featured"
+	],
+	"textdomain": "advercio-media-gallery",
+	"attributes": {
+		"videoId": {
+			"type": "number",
+			"default": 0
+		},
+		"categories": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"collections": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"showTitle": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDescription": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"style": "advercio-media-gallery-frontend",
+	"viewScript": "advercio-media-gallery-frontend"
+}
