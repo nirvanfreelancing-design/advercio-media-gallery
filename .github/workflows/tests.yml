@@ -111,3 +111,52 @@ jobs:
           name: advercio-media-gallery-zip
           path: dist/advercio-media-gallery.zip
           retention-days: 14
+
+  integration:
+    name: WordPress ${{ matrix.wp }} integration (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    needs: [package]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Lowest supported WordPress on the lowest supported PHP, and current WordPress on current PHP.
+          - wp: '6.6.12'
+            php: '8.2'
+          - wp: '7.1.5'
+            php: '8.4'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, sqlite3, gd
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: advercio-media-gallery-zip
+          path: dist
+
+      - name: Run integration tests (real WordPress on SQLite + Chromium)
+        run: bash tests/integration/run.sh ${{ matrix.wp }}
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-screenshots-wp-${{ matrix.wp }}
+          path: .integration/screenshots-${{ matrix.wp }}
+          if-no-files-found: ignore
+          retention-days: 7

@@ -56,6 +56,7 @@ final class QueryTest extends TestCase {
 		$this->assertSame( Albums::META_PHOTOGRAPHER, $args['meta_query'][0]['key'] );
 		$this->assertSame( [ '2025-01-01', '2025-12-31' ], $args['meta_query'][1]['value'] );
 		$this->assertSame( 'BETWEEN', $args['meta_query'][1]['compare'] );
+		$this->assertSame( 'CHAR', $args['meta_query'][1]['type'], 'Y-m-d strings compare portably without CAST AS DATE.' );
 	}
 
 	public function test_numeric_terms_use_term_ids(): void {

@@ -83,11 +83,13 @@ final class Query {
 		}
 
 		if ( $from || $to ) {
+			// Event dates are stored as normalised Y-m-d strings, so a string comparison is exact and
+			// portable (CAST AS DATE is not, e.g. on the SQLite driver used by WordPress Playground).
 			$meta_query[] = [
 				'key'     => Albums::META_EVENT_DATE,
 				'value'   => $from && $to ? [ $from, $to ] : ( $from ? $from : $to ),
 				'compare' => $from && $to ? 'BETWEEN' : ( $from ? '>=' : '<=' ),
-				'type'    => 'DATE',
+				'type'    => 'CHAR',
 			];
 		}
 
@@ -108,7 +110,7 @@ final class Query {
 					'amg_event_value' => [
 						'key'     => Albums::META_EVENT_DATE,
 						'compare' => 'EXISTS',
-						'type'    => 'DATE',
+						'type'    => 'CHAR',
 					],
 					[
 						'key'     => Albums::META_EVENT_DATE,

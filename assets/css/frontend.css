@@ -28,6 +28,13 @@
 	box-sizing: inherit;
 }
 
+/* The hidden attribute must win over component display rules
+   (e.g. .amg-button is inline-flex). */
+.amg [hidden],
+.amg-lightbox [hidden] {
+	display: none !important;
+}
+
 @media (max-width: 1024px) {
 
 	.amg {
@@ -42,7 +49,8 @@
 	}
 }
 
-.amg img {
+/* Zero-specificity reset so component rules (height: 100%; object-fit) win. */
+:where(.amg) img {
 	display: block;
 	max-width: 100%;
 	height: auto;
@@ -931,7 +939,7 @@ html.amg-lightbox-open {
 		"bar bar bar"
 		"prev stage next"
 		"caption caption caption";
-	background: rgba(8, 15, 25, 0.96);
+	background: #080f19;
 	color: #fff;
 	-webkit-user-select: none;
 	user-select: none;

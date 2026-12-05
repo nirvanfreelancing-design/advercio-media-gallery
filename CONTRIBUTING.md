@@ -27,6 +27,13 @@ npm run test:js
 npm run build
 ```
 
+Real WordPress integration tests (WordPress on SQLite + Chromium; see README):
+
+```bash
+npm run zip
+bash tests/integration/run.sh 7.1.5
+```
+
 ## Coding standards
 
 - PHP follows WordPress Coding Standards (WPCS 3) with short array syntax; namespace `Advercio\MediaGallery`; text domain `advercio-media-gallery`.

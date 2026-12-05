@@ -216,6 +216,75 @@ describe( 'frontend', () => {
 		);
 	} );
 
+	it( 'resets the button state when the last page arrives', async () => {
+		document.body.innerHTML = galleryMarkup( { loadMore: true } );
+		window.fetch = vi.fn( () =>
+			Promise.resolve( {
+				ok: true,
+				json: () => Promise.resolve( { html: '', has_more: false } ),
+			} )
+		);
+
+		const button = document.querySelector( '[data-amg-load-more]' );
+		await api.loadMore( button );
+
+		expect( button.hidden ).toBe( true );
+		expect( button.disabled ).toBe( false );
+		expect( button.textContent ).toBe( 'Load more' );
+	} );
+
+	it( 'does not wrap backwards to the last loaded item while more pages exist', () => {
+		document.body.innerHTML = galleryMarkup( { loadMore: true } );
+		document.querySelector( '[data-amg-lightbox-item]' ).click();
+		const counter = document.querySelector( '.amg-lightbox__counter' );
+
+		expect( counter.textContent ).toBe( '1 of 5' );
+		expect( document.querySelector( '.amg-lightbox__prev' ).disabled ).toBe(
+			true
+		);
+
+		key( 'ArrowLeft' );
+		expect( counter.textContent ).toBe( '1 of 5' );
+	} );
+
+	it( 'ignores navigation while the next page is loading, then advances', async () => {
+		document.body.innerHTML = galleryMarkup( { loadMore: true } );
+		let resolveFetch;
+		window.fetch = vi.fn(
+			() =>
+				new Promise( ( resolve ) => {
+					resolveFetch = resolve;
+				} )
+		);
+
+		document.querySelectorAll( '[data-amg-lightbox-item]' )[ 2 ].click();
+		const counter = document.querySelector( '.amg-lightbox__counter' );
+		expect( counter.textContent ).toBe( '3 of 5' );
+
+		key( 'ArrowRight' ); // Starts loading page 2.
+		key( 'ArrowRight' ); // Must be ignored, not wrap to item 1.
+		key( 'ArrowLeft' );
+		expect( counter.textContent ).toBe( '3 of 5' );
+		expect( window.fetch ).toHaveBeenCalledTimes( 1 );
+
+		resolveFetch( {
+			ok: true,
+			json: () =>
+				Promise.resolve( {
+					html: '<li class="amg-item"><a href="/img-4.jpg" data-amg-lightbox-item data-amg-caption="Caption 4">4</a></li><li class="amg-item"><a href="/img-5.jpg" data-amg-lightbox-item>5</a></li>',
+					has_more: false,
+				} ),
+		} );
+		await vi.waitFor( () =>
+			expect( counter.textContent ).toBe( '4 of 5' )
+		);
+
+		key( 'ArrowRight' );
+		expect( counter.textContent ).toBe( '5 of 5' );
+		key( 'ArrowRight' );
+		expect( counter.textContent ).toBe( '1 of 5' ); // Wraps once everything is loaded.
+	} );
+
 	it( 'restores the button and reports an error when loading fails', async () => {
 		document.body.innerHTML = galleryMarkup( { loadMore: true } );
 		window.fetch = vi.fn( () =>

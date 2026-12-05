@@ -1,8 +1,8 @@
 === Advercio Media Gallery ===
 Contributors: advercio
 Tags: gallery, photo album, video gallery, lightbox, youtube
-Requires at least: 6.5
-Tested up to: 6.8
+Requires at least: 6.6
+Tested up to: 7.1
 Requires PHP: 8.2
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -41,6 +41,7 @@ The complete attribute reference is in **Media Gallery → Documentation** insid
 = Privacy =
 
 * YouTube embeds use youtube-nocookie.com and are only loaded after the visitor clicks play (configurable).
+* Before play, the poster image is the video's featured image. If none is set, the thumbnail is loaded from YouTube's image server (i.ytimg.com); set a featured image to avoid that request.
 * View counting is **off** by default. When enabled it stores only a counter per album or video; no personal data or IP addresses are stored (a short-lived hashed throttle key prevents repeated counts).
 
 == Installation ==

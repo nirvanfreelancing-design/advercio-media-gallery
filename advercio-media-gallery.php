@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/nirvanfreelancing-design/advercio-media-gallery
  * Description:       Professional photo album, event gallery and video collection management for news portals, publishers and media websites.
  * Version:           1.0.0
- * Requires at least: 6.5
+ * Requires at least: 6.6
  * Requires PHP:      8.2
  * Author:            Advercio
  * License:           GPL-2.0-or-later

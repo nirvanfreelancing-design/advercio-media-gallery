@@ -160,6 +160,7 @@
 		this.container = null;
 		this.opener = null;
 		this.zoomed = false;
+		this.loading = false;
 		this.pan = { x: 0, y: 0 };
 		this.pointer = null;
 		this.root = null;
@@ -395,6 +396,7 @@
 		);
 		this.zoomButton.hidden = ! isImage || config.zoom === false;
 		this.prevButton.hidden = total < 2;
+		this.prevButton.disabled = this.index === 0 && this.canLoadMore();
 		this.nextButton.hidden = total < 2 && ! this.canLoadMore();
 	};
 
@@ -431,15 +433,29 @@
 	Lightbox.prototype.next = function () {
 		const self = this;
 
+		// Ignore presses while the next page is loading, otherwise the index would wrap to the start.
+		if ( this.loading ) {
+			return;
+		}
+
 		if ( this.index === this.items.length - 1 && this.canLoadMore() ) {
 			const button = this.container.querySelector(
 				'[data-amg-load-more]'
 			);
-			loadMore( button, { focus: false } ).then( function () {
-				const current = self.index;
-				self.items = collectItems( self.container );
-				self.show( current + 1 );
-			} );
+			const container = this.container;
+			this.loading = true;
+			loadMore( button, { focus: false } )
+				.then( function () {
+					if ( ! self.isOpen() || self.container !== container ) {
+						return;
+					}
+					const current = self.index;
+					self.items = collectItems( self.container );
+					self.show( current + 1 );
+				} )
+				.finally( function () {
+					self.loading = false;
+				} );
 			return;
 		}
 
@@ -447,6 +463,12 @@
 	};
 
 	Lightbox.prototype.prev = function () {
+		// Don't wrap backwards to the last *loaded* item while more pages exist:
+		// the counter would claim e.g. "4 of 10".
+		if ( this.loading || ( this.index === 0 && this.canLoadMore() ) ) {
+			return;
+		}
+
 		this.show( this.index - 1 );
 	};
 
@@ -728,6 +750,8 @@
 					button.textContent = i18n.loadMore;
 				} else {
 					button.hidden = true;
+					button.disabled = false;
+					button.textContent = i18n.loadMore;
 				}
 
 				if ( status ) {

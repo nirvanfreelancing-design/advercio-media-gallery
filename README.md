@@ -3,7 +3,7 @@
 Photo albums, video collections, a lightbox, seven Gutenberg blocks and seven shortcodes for WordPress — by **Advercio**.
 
 - **Standalone:** it does not need VSK News Core, Advercio News Blocks or any other Advercio plugin.
-- **Requires:** WordPress 6.5+ and PHP 8.2+.
+- **Requires:** WordPress 6.6+ and PHP 8.2+.
 - **Text domain:** `advercio-media-gallery`. **Namespace:** `Advercio\MediaGallery`.
 
 ## Features
@@ -12,7 +12,7 @@ Photo albums, video collections, a lightbox, seven Gutenberg blocks and seven sh
 | --- | --- |
 | Dashboard | Real counts of albums, images used in albums, videos, collections and categories; recent albums, uploads, activity and (with tracking on) most viewed. Cached for 10 minutes and cleared on changes. |
 | Photo albums | Multi-select from the Media Library, drag-and-drop or Alt + Arrow reordering, cover image, per-image caption and credit, event date, location and photographer, bulk remove. |
-| Videos | YouTube (including Shorts), self-hosted URL (mp4/m4v/webm/ogv/ogg/mov) or Media Library upload. Click-to-play facade on `youtube-nocookie.com`. Nothing is ever downloaded. |
+| Videos | YouTube (including Shorts), self-hosted URL (mp4/m4v/webm/ogv/ogg/mov) or Media Library upload. Click-to-play facade on `youtube-nocookie.com`; the poster is the featured image, or YouTube's thumbnail from `i.ytimg.com` if none is set. Nothing is ever downloaded. |
 | Gallery viewer | Grid, masonry, justified and horizontal layouts. Lightbox with keyboard, swipe, 2× zoom, captions, credits, counter and focus trap. |
 | Categories | Shared `advercio_gallery_category` taxonomy seeded with Hindi defaults, album tags, video collections, category cover images. |
 | Blocks | Photo Gallery, Album Grid, Featured Album, Video Gallery, Featured Video, Media Carousel, Gallery Categories. |
@@ -89,11 +89,21 @@ If the repository is private, define a read-only token in `wp-config.php` on eac
 define( 'ADVERCIO_MEDIA_GALLERY_GITHUB_TOKEN', 'github_pat_…' );
 ```
 
-## Testing: automated vs. WordPress integration
+## Testing
 
-The automated suite covers PHP syntax, coding standards (WPCS security sniffs and PHP compatibility), PHP unit tests with WordPress functions mocked by Brain Monkey, JS lint, CSS lint, JS unit tests in jsdom, the block build and the ZIP packaging.
+There are three layers, all run by `.github/workflows/tests.yml` on every push.
 
-It does **not** load WordPress, a database, a theme or a browser, so it cannot prove that the plugin works on a real site. Before each release, run [the staging testing checklist](docs/STAGING-TESTING-CHECKLIST.md) on a staging copy of the site.
+1. **Unit and static checks** (fast, no WordPress): PHP syntax, PHPCS (WordPress security sniffs and PHP compatibility), PHPUnit with WordPress mocked by Brain Monkey, ESLint, Stylelint, Vitest in jsdom, the block build and the ZIP packaging.
+2. **Real WordPress integration tests** (`tests/integration/`). These install WordPress from the official GitHub mirror on SQLite and install the plugin from the production ZIP. They then run 97 PHP checks inside WordPress (activation, album and video saving, permissions, shortcodes, blocks, REST, dashboard, deletion) and 54 Chromium checks with Playwright (lightbox, swipe, load more, filters, YouTube facade, every admin screen, album editor, settings, block editor). They also test uninstall in both modes and fail on any PHP notice in `debug.log`. CI runs them on WordPress 6.6.12 with PHP 8.2 and on WordPress 7.1.5 with PHP 8.4.
+
+   ```bash
+   npm run zip
+   bash tests/integration/run.sh 7.1.5
+   ```
+
+   They need PHP with `pdo_sqlite` and `gd`, git, and Playwright's Chromium (`npx playwright install chromium`, or point `AMG_CHROMIUM` at an existing Chromium binary).
+
+3. **Staging checklist.** The automated tests use SQLite, a default theme and headless Chromium. Before each release, run [the staging testing checklist](docs/STAGING-TESTING-CHECKLIST.md) on a staging copy of the real site to cover MySQL, your theme, caching/CDN, real phones, screen readers and the GitHub update flow.
 
 ## License
 
