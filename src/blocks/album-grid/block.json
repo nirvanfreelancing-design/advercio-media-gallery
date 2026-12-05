@@ -1,0 +1,101 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "advercio/album-grid",
+	"version": "1.0.0",
+	"title": "Advercio Album Grid",
+	"category": "advercio-media",
+	"icon": "grid-view",
+	"description": "Grid of photo album covers with optional search, category, year and photographer filters.",
+	"keywords": [
+		"albums",
+		"gallery",
+		"events",
+		"एल्बम"
+	],
+	"textdomain": "advercio-media-gallery",
+	"attributes": {
+		"ids": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"categories": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"orderby": {
+			"type": "string",
+			"default": ""
+		},
+		"showFilters": {
+			"type": "boolean",
+			"default": false
+		},
+		"showMeta": {
+			"type": "boolean",
+			"default": true
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"default": false
+		},
+		"showCount": {
+			"type": "boolean",
+			"default": true
+		},
+		"columns": {
+			"type": "number"
+		},
+		"columnsTablet": {
+			"type": "number"
+		},
+		"columnsMobile": {
+			"type": "number"
+		},
+		"aspectRatio": {
+			"type": "string",
+			"default": ""
+		},
+		"gap": {
+			"type": "number"
+		},
+		"lazyLoad": {
+			"type": "string",
+			"default": ""
+		},
+		"pagination": {
+			"type": "string",
+			"default": ""
+		},
+		"perPage": {
+			"type": "number"
+		},
+		"mobileBehavior": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"style": "advercio-media-gallery-frontend",
+	"viewScript": "advercio-media-gallery-frontend"
+}

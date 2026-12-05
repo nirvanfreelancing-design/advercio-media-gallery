@@ -1,0 +1,65 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "advercio/featured-album",
+	"version": "1.0.0",
+	"title": "Advercio Featured Album",
+	"category": "advercio-media",
+	"icon": "cover-image",
+	"description": "A large album cover with description, event details and a preview strip.",
+	"keywords": [
+		"featured",
+		"album",
+		"hero"
+	],
+	"textdomain": "advercio-media-gallery",
+	"attributes": {
+		"albumId": {
+			"type": "number",
+			"default": 0
+		},
+		"categories": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"orderby": {
+			"type": "string",
+			"default": ""
+		},
+		"preview": {
+			"type": "number",
+			"default": 5
+		},
+		"lightbox": {
+			"type": "string",
+			"default": ""
+		},
+		"gap": {
+			"type": "number"
+		},
+		"aspectRatio": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"style": "advercio-media-gallery-frontend",
+	"viewScript": "advercio-media-gallery-frontend"
+}

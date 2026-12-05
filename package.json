@@ -1,0 +1,26 @@
+{
+	"name": "advercio-media-gallery",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Professional photo album and video gallery management for WordPress.",
+	"author": "Advercio",
+	"license": "GPL-2.0-or-later",
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"build": "wp-scripts build --webpack-src-dir=src --webpack-copy-php",
+		"start": "wp-scripts start --webpack-src-dir=src --webpack-copy-php",
+		"lint:js": "wp-scripts lint-js src assets/js admin/js tests/js",
+		"lint:css": "wp-scripts lint-style \"assets/css/**/*.css\" \"admin/css/**/*.css\" \"src/**/*.scss\"",
+		"test:js": "wp-scripts test-unit-js",
+		"format": "wp-scripts format src assets/js admin/js tests/js",
+		"zip": "bash bin/build-zip.sh"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^37.3.0",
+		"jsdom": "^31.0.1",
+		"vite": "^8.4.1",
+		"vitest": "^5.1.2"
+	}
+}

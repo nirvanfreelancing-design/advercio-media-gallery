@@ -1,0 +1,25 @@
+# Files excluded from the production ZIP (see bin/build-zip.sh).
+.git
+.github
+.gitignore
+.distignore
+.editorconfig
+.nvmrc
+node_modules
+src
+tests
+bin
+dist
+eslint.config.cjs
+vitest.config.mjs
+phpcs.xml.dist
+phpunit.xml.dist
+.phpunit.result.cache
+package.json
+package-lock.json
+composer.lock
+CONTRIBUTING.md
+docs
+README.md
+languages/README.md
+.integration

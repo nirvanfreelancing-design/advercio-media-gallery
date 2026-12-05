@@ -1,0 +1,95 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "advercio/photo-gallery",
+	"version": "1.0.0",
+	"title": "Advercio Photo Gallery",
+	"category": "advercio-media",
+	"icon": "format-gallery",
+	"description": "Photo gallery of one album with grid, masonry, justified or horizontal layouts and a fullscreen lightbox.",
+	"keywords": [
+		"photo",
+		"album",
+		"gallery",
+		"lightbox",
+		"फोटो"
+	],
+	"textdomain": "advercio-media-gallery",
+	"attributes": {
+		"albumId": {
+			"type": "number",
+			"default": 0
+		},
+		"showTitle": {
+			"type": "boolean",
+			"default": false
+		},
+		"layout": {
+			"type": "string",
+			"default": ""
+		},
+		"columns": {
+			"type": "number"
+		},
+		"columnsTablet": {
+			"type": "number"
+		},
+		"columnsMobile": {
+			"type": "number"
+		},
+		"aspectRatio": {
+			"type": "string",
+			"default": ""
+		},
+		"gap": {
+			"type": "number"
+		},
+		"rowHeight": {
+			"type": "number"
+		},
+		"showCaptions": {
+			"type": "string",
+			"default": ""
+		},
+		"showCredits": {
+			"type": "string",
+			"default": ""
+		},
+		"lightbox": {
+			"type": "string",
+			"default": ""
+		},
+		"lazyLoad": {
+			"type": "string",
+			"default": ""
+		},
+		"pagination": {
+			"type": "string",
+			"default": ""
+		},
+		"perPage": {
+			"type": "number"
+		},
+		"mobileBehavior": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"anchor": true,
+		"spacing": {
+			"margin": true
+		}
+	},
+	"example": {
+		"attributes": {}
+	},
+	"editorScript": "file:./index.js",
+	"style": "advercio-media-gallery-frontend",
+	"viewScript": "advercio-media-gallery-frontend"
+}
