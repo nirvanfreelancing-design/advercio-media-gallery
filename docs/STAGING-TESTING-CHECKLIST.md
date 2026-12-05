@@ -2,7 +2,7 @@
 
 Run this on a **staging copy** of the site, never on the live site. Record the WordPress version, PHP version, theme and the result (✅/❌ and notes) for every line.
 
-> Most functional items below are also covered automatically by `tests/integration/` on WordPress 6.6 and 7.1 (SQLite, default theme, headless Chromium). This checklist confirms them on the **real stack**: MySQL/MariaDB, your theme and plugins, caching/CDN, real phones, screen readers and the GitHub update flow, none of which the automated tests can cover.
+> Most functional items below are also covered automatically by `tests/integration/` on WordPress 6.6 and 7.1, on SQLite and MySQL, with a default theme and headless Chromium. That includes the update path against a simulated GitHub. This checklist confirms them on the **real stack**: your theme and plugins, caching/CDN, real phones, screen readers and a real published GitHub release, none of which the automated tests can cover.
 
 Environment: WordPress ______ · PHP ______ · Theme ______ · Tester ______ · Date ______
 

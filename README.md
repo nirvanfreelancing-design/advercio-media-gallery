@@ -94,16 +94,16 @@ define( 'ADVERCIO_MEDIA_GALLERY_GITHUB_TOKEN', 'github_pat_…' );
 There are three layers, all run by `.github/workflows/tests.yml` on every push.
 
 1. **Unit and static checks** (fast, no WordPress): PHP syntax, PHPCS (WordPress security sniffs and PHP compatibility), PHPUnit with WordPress mocked by Brain Monkey, ESLint, Stylelint, Vitest in jsdom, the block build and the ZIP packaging.
-2. **Real WordPress integration tests** (`tests/integration/`). These install WordPress from the official GitHub mirror on SQLite and install the plugin from the production ZIP. They then run 97 PHP checks inside WordPress (activation, album and video saving, permissions, shortcodes, blocks, REST, dashboard, deletion) and 54 Chromium checks with Playwright (lightbox, swipe, load more, filters, YouTube facade, every admin screen, album editor, settings, block editor). They also test uninstall in both modes and fail on any PHP notice in `debug.log`. CI runs them on WordPress 6.6.12 with PHP 8.2 and on WordPress 7.1.5 with PHP 8.4.
+2. **Real WordPress integration tests** (`tests/integration/`). These install WordPress from the official GitHub mirror on SQLite and install the plugin from the production ZIP. They then run 97 PHP checks inside WordPress (activation, album and video saving, permissions, shortcodes, blocks, REST, dashboard, deletion) and 54 Chromium checks with Playwright (lightbox, swipe, load more, filters, YouTube facade, every admin screen, album editor, settings, block editor). They also test the GitHub update path and uninstall in both modes, and fail on any PHP notice in `debug.log`. The update test simulates GitHub's API; WordPress and PUC do the real work of offering the release, downloading the ZIP asset and replacing the plugin. Draft releases and releases without the ZIP asset must not be offered. CI runs the suite on WordPress 6.6.12 with PHP 8.2 on SQLite, WordPress 7.1.5 with PHP 8.4 on SQLite, and WordPress 7.1.5 with PHP 8.3 on MySQL 8.
 
    ```bash
    npm run zip
    bash tests/integration/run.sh 7.1.5
    ```
 
-   They need PHP with `pdo_sqlite` and `gd`, git, and Playwright's Chromium (`npx playwright install chromium`, or point `AMG_CHROMIUM` at an existing Chromium binary).
+   They need PHP with `pdo_sqlite` and `gd`, git, and Playwright's Chromium (`npx playwright install chromium`, or point `AMG_CHROMIUM` at an existing Chromium binary). To use MySQL/MariaDB instead of SQLite, set `AMG_IT_DB=mysql` plus `AMG_IT_DB_HOST`, `AMG_IT_DB_USER`, `AMG_IT_DB_PASSWORD` and `AMG_IT_DB_NAME`. That database is dropped and recreated, so use a throwaway one.
 
-3. **Staging checklist.** The automated tests use SQLite, a default theme and headless Chromium. Before each release, run [the staging testing checklist](docs/STAGING-TESTING-CHECKLIST.md) on a staging copy of the real site to cover MySQL, your theme, caching/CDN, real phones, screen readers and the GitHub update flow.
+3. **Staging checklist.** The automated tests use a default theme, headless Chromium and a simulated GitHub. Before each release, run [the staging testing checklist](docs/STAGING-TESTING-CHECKLIST.md) on a staging copy of the real site to cover your theme and plugins, caching/CDN, real phones, screen readers and a real published release.
 
 ## License
 
